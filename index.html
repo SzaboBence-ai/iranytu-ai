@@ -3,429 +3,137 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>IRÁNYTŰ AI | The Future of Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iránytű AI – AI Mentor</title>
 <style>
-:root {
-  --bg:#080808;
-  --panel:#111111;
-  --panel2:#171717;
-  --line:#292929;
-  --white:#f5f5f5;
-  --muted:#999;
-  --cyan:#50e5df;
-  --purple:#a58aff;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
-}
-button,a {font:inherit}
-button {cursor:pointer}
-header {
-  height:76px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  position:sticky;
-  top:0;
-  background:rgba(8,8,8,.95);
-  z-index:20;
-  backdrop-filter:blur(15px);
-}
-.logo {
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.logo span {color:var(--cyan)}
-.right {display:flex;align-items:center;gap:15px}
-.lang {
-  border:1px solid #444;
-  background:#151515;
-  color:white;
-  padding:9px 14px;
-  border-radius:8px;
-}
-.layout {
-  display:grid;
-  grid-template-columns:245px 1fr;
-  min-height:calc(100vh - 76px);
-}
-aside {
-  border-right:1px solid var(--line);
-  padding:35px 18px;
-  background:#0b0b0b;
-}
-.menu-label {
-  color:#666;
-  font-size:10px;
-  letter-spacing:2px;
-  margin:0 12px 20px;
-}
-.navbtn {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  width:100%;
-  border:1px solid transparent;
-  background:transparent;
-  color:#aaa;
-  text-align:left;
-  padding:14px 13px;
-  border-radius:9px;
-  margin-bottom:7px;
-  transition:.2s;
-  font-size:14px;
-}
-.navbtn:hover,.navbtn.active {
-  background:#171d1d;
-  border-color:#263e3d;
-  color:var(--cyan);
-}
-.navicon {font-size:19px;width:23px}
-main {
-  padding:55px 6%;
-  max-width:1200px;
-  width:100%;
-}
-.view {display:none;animation:fade .25s ease}
-.view.active {display:block}
-@keyframes fade {
-  from {opacity:0;transform:translateY(7px)}
-  to {opacity:1;transform:translateY(0)}
-}
-.hero {
-  min-height:410px;
-  border:1px solid #252525;
-  border-radius:20px;
-  padding:55px 45px;
-  background:
-  radial-gradient(ellipse at 85% 20%,rgba(80,229,223,.13),transparent 40%),
-  radial-gradient(ellipse at 70% 90%,rgba(165,138,255,.12),transparent 40%),
-  #101010;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.eyebrow {
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  font-weight:bold;
-}
-h1 {
-  font-size:clamp(38px,6vw,67px);
-  line-height:1.08;
-  margin:24px 0;
-  max-width:750px;
-}
-.gradient {
-  background:linear-gradient(90deg,var(--cyan),var(--purple));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.hero p,.intro {
-  color:var(--muted);
-  max-width:620px;
-  line-height:1.8;
-  font-size:15px;
-}
-.primary {
-  background:var(--cyan);
-  color:#080808;
-  border:0;
-  border-radius:8px;
-  padding:13px 20px;
-  font-weight:bold;
-}
-.secondary {
-  background:#191919;
-  color:white;
-  border:1px solid #383838;
-  border-radius:8px;
-  padding:13px 20px;
-}
-.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.section-head {margin:38px 0 18px}
-h2 {font-size:28px;margin-bottom:9px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:14px;
-  margin-top:23px;
-}
-.card {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:24px;
-  min-height:150px;
-  transition:.2s;
-}
-.card:hover {border-color:#4b7774;transform:translateY(-3px)}
-.card .emoji {font-size:27px;margin-bottom:15px}
-.card h3 {font-size:17px;margin-bottom:9px}
-.card p {font-size:13px;color:var(--muted);line-height:1.7}
-.card a {color:var(--cyan);font-size:13px;display:inline-block;margin-top:15px}
-.big-number {font-size:12px;color:var(--cyan);letter-spacing:2px}
-.promptbox {
-  background:#111;
-  border:1px solid #303030;
-  border-radius:13px;
-  padding:23px;
-  margin-top:23px;
-}
-.promptbox p {color:#bbb;line-height:1.8;margin:15px 0}
-input,textarea {
-  width:100%;
-  background:#111;
-  border:1px solid #333;
-  color:white;
-  padding:13px;
-  border-radius:8px;
-  margin:8px 0 15px;
-}
-textarea {min-height:120px;resize:vertical}
-label {font-size:13px;color:#bbb}
-footer {
-  color:#666;
-  border-top:1px solid var(--line);
-  margin-top:55px;
-  padding-top:22px;
-  font-size:12px;
-}
-.mobile-menu {display:none}
-@media(max-width:750px) {
-  header {height:65px;padding:0 18px}
-  .layout {display:block;min-height:calc(100vh - 65px)}
-  aside {
-    display:flex;
-    overflow-x:auto;
-    padding:10px;
-    border-right:0;
-    border-bottom:1px solid var(--line);
-    position:sticky;
-    top:65px;
-    z-index:10;
-  }
-  .menu-label {display:none}
-  .navbtn {
-    width:auto;
-    flex-shrink:0;
-    margin:0 4px;
-    padding:11px;
-    font-size:12px;
-    gap:7px;
-  }
-  .navicon {width:auto}
-  main {padding:27px 17px}
-  .hero {padding:38px 23px;min-height:380px}
-  .logo {font-size:19px}
-  .grid {grid-template-columns:1fr 1fr;gap:10px}
-  .card {padding:17px;min-height:145px}
-  .card h3 {font-size:15px}
-}
-@media(max-width:390px) {
-  .grid {grid-template-columns:1fr}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #252525;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#50e5df}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px;border-bottom:1px solid #252525}
+button{background:#151515;color:white;border:1px solid #303030;padding:12px 16px;border-radius:10px;cursor:pointer}
+button:hover,.active{border-color:#50e5df;color:#50e5df}
+main{max-width:850px;margin:auto;padding:25px 18px}
+.page{display:none}.page.active{display:block}
+h1{font-size:35px}
+h1 span{color:#50e5df}
+p{color:#aaa;line-height:1.6}
+.panel{background:#111;border:1px solid #292929;border-radius:18px;padding:20px;margin-top:20px}
+.chat{height:330px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.msg{padding:13px;border-radius:12px;background:#1b1b1b;max-width:90%;line-height:1.5}
+.user{align-self:flex-end;border:1px solid #50e5df}
+.bot{align-self:flex-start}
+.inputrow{display:flex;gap:8px;margin-top:15px}
+input{min-width:0;flex:1;background:#080808;border:1px solid #333;border-radius:10px;padding:13px;color:white}
+.send{background:#50e5df;color:#080808;font-weight:bold}
+.small{font-size:12px;color:#777}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">IRÁNYTŰ<span> AI</span></div>
-  <div class="right">
-    <button class="lang" id="langBtn">HU / EN</button>
-  </div>
+<div class="logo">IRÁNYTŰ <span>AI</span></div>
+<div style="color:#50e5df">✦ AI MENTOR</div>
 </header>
 
-<div class="layout">
-<aside>
-  <div class="menu-label">MAIN MENU / FŐMENÜ</div>
-  <button class="navbtn active" data-page="home"><span class="navicon">⌂</span><span data-hu="Kezdőlap" data-en="Home">Kezdőlap</span></button>
-  <button class="navbtn" data-page="academy"><span class="navicon">◈</span><span data-hu="AI Akadémia" data-en="AI Academy">AI Akadémia</span></button>
-  <button class="navbtn" data-page="tools"><span class="navicon">✧</span><span data-hu="AI eszközök" data-en="AI Tools">AI eszközök</span></button>
-  <button class="navbtn" data-page="prompts"><span class="navicon">⌘</span><span data-hu="Promptkönyvtár" data-en="Prompt Library">Promptkönyvtár</span></button>
-  <button class="navbtn" data-page="images"><span class="navicon">▧</span><span data-hu="Képgenerálás" data-en="Image Creation">Képgenerálás</span></button>
-  <button class="navbtn" data-page="safety"><span class="navicon">◇</span><span data-hu="Biztonságos AI" data-en="Safe AI">Biztonságos AI</span></button>
-  <button class="navbtn" data-page="contact"><span class="navicon">✉</span><span data-hu="Kapcsolat" data-en="Contact">Kapcsolat</span></button>
-</aside>
+<nav>
+<button class="active" onclick="page('home',this)">Kezdőlap</button>
+<button onclick="page('mentor',this)">AI Mentor</button>
+<button onclick="page('academy',this)">AI Akadémia</button>
+<button onclick="page('prompts',this)">Promptkönyvtár</button>
+<button onclick="page('safety',this)">Biztonság</button>
+</nav>
 
 <main>
-
-<section class="view active" id="home">
-  <div class="hero">
-    <div class="eyebrow" data-hu="A jövő intelligenciája" data-en="Intelligence of the future">A jövő intelligenciája</div>
-    <h1>
-      <span data-hu="Fedezd fel az" data-en="Discover the">Fedezd fel az</span>
-      <span class="gradient">AI</span>
-      <span data-hu="világát." data-en="universe.">világát.</span>
-    </h1>
-    <p data-hu="Egy hely, ahol megismerheted a mesterséges intelligenciát, új lehetőségeket fedezhetsz fel, és fejlesztheted a tudásodat."
-    data-en="One place to discover artificial intelligence, explore new opportunities and develop your knowledge.">
-    Egy hely, ahol megismerheted a mesterséges intelligenciát, új lehetőségeket fedezhetsz fel, és fejlesztheted a tudásodat.
-    </p>
-    <div class="actions">
-      <button class="primary" data-go="academy" data-hu="Fedezd fel →" data-en="Explore →">Fedezd fel →</button>
-      <button class="secondary" data-go="tools" data-hu="AI eszközök" data-en="AI Tools">AI eszközök</button>
-    </div>
-  </div>
-  <div class="section-head">
-    <div class="eyebrow" data-hu="Fedezd fel" data-en="Discover">Fedezd fel</div>
-    <h2 data-hu="A tudás új iránya." data-en="A new direction for knowledge.">A tudás új iránya.</h2>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="emoji">🤖</div><h3 data-hu="AI alapok" data-en="AI Basics">AI alapok</h3><p data-hu="Ismerd meg a mesterséges intelligencia alapjait." data-en="Learn the fundamentals of artificial intelligence.">Ismerd meg a mesterséges intelligencia alapjait.</p></div>
-    <div class="card"><div class="emoji">⚡</div><h3 data-hu="Modern eszközök" data-en="Modern Tools">Modern eszközök</h3><p data-hu="Fedezd fel az új generációs AI-megoldásokat." data-en="Discover next-generation AI solutions.">Fedezd fel az új generációs AI-megoldásokat.</p></div>
-    <div class="card"><div class="emoji">✦</div><h3 data-hu="Kreatív alkotás" data-en="Creative Creation">Kreatív alkotás</h3><p data-hu="Alkoss új dolgokat mesterséges intelligenciával." data-en="Create new things with artificial intelligence.">Alkoss új dolgokat mesterséges intelligenciával.</p></div>
-  </div>
-</section>
-
-<section class="view" id="academy">
-  <div class="eyebrow">01 / ACADEMY</div>
-  <h2 data-hu="AI Akadémia" data-en="AI Academy">AI Akadémia</h2>
-  <p class="intro" data-hu="Tanulj meg mindent az AI világáról, az alapoktól a haladó lehetőségekig." data-en="Learn about the world of AI, from the basics to advanced possibilities.">Tanulj meg mindent az AI világáról, az alapoktól a haladó lehetőségekig.</p>
-  <div class="grid">
-    <div class="card"><div class="emoji">🤖</div><h3 data-hu="Mi az AI?" data-en="What is AI?">Mi az AI?</h3><p data-hu="A mesterséges intelligencia alapfogalmai és működése." data-en="The basic concepts and workings of artificial intelligence.">A mesterséges intelligencia alapfogalmai és működése.</p></div>
-    <div class="card"><div class="emoji">🧠</div><h3 data-hu="Gépi tanulás" data-en="Machine Learning">Gépi tanulás</h3><p data-hu="Hogyan tanulnak a számítógépek adatokból?" data-en="How do computers learn from data?">Hogyan tanulnak a számítógépek adatokból?</p></div>
-    <div class="card"><div class="emoji">💬</div><h3>ChatGPT</h3><p data-hu="Hatékony beszélgetés és feladatmegoldás AI segítségével." data-en="Effective conversations and problem-solving with AI.">Hatékony beszélgetés és feladatmegoldás AI segítségével.</p></div>
-    <div class="card"><div class="emoji">🛡️</div><h3 data-hu="Felelős használat" data-en="Responsible Use">Felelős használat</h3><p data-hu="Ellenőrzés, adatvédelem és tudatos használat." data-en="Verification, privacy and thoughtful use.">Ellenőrzés, adatvédelem és tudatos használat.</p></div>
-  </div>
-</section>
-
-<section class="view" id="tools">
-  <div class="eyebrow">02 / DISCOVER</div>
-  <h2 data-hu="AI eszközök" data-en="AI Tools">AI eszközök</h2>
-  <p class="intro" data-hu="Ismerj meg néhány népszerű platformot és AI-megoldást." data-en="Discover some popular platforms and AI solutions.">Ismerj meg néhány népszerű platformot és AI-megoldást.</p>
-  <div class="grid">
-    <div class="card"><div class="emoji">💬</div><h3>ChatGPT</h3><p data-hu="Beszélgetés, ötletelés, tanulás és szövegalkotás." data-en="Conversation, brainstorming, learning and writing.">Beszélgetés, ötletelés, tanulás és szövegalkotás.</p><a href="https://chatgpt.com" target="_blank" rel="noopener">OPEN WEBSITE ↗</a></div>
-    <div class="card"><div class="emoji">🎨</div><h3>Canva</h3><p data-hu="Grafikák és prezentációk kreatív készítése." data-en="Creative graphics and presentations.">Grafikák és prezentációk kreatív készítése.</p><a href="https://canva.com" target="_blank" rel="noopener">OPEN WEBSITE ↗</a></div>
-    <div class="card"><div class="emoji">🔎</div><h3>Perplexity</h3><p data-hu="Információkeresés és források felfedezése." data-en="Information search and source discovery.">Információkeresés és források felfedezése.</p><a href="https://perplexity.ai" target="_blank" rel="noopener">OPEN WEBSITE ↗</a></div>
-  </div>
-</section>
-
-<section class="view" id="prompts">
-  <div class="eyebrow">03 / PROMPT LAB</div>
-  <h2 data-hu="Promptkönyvtár" data-en="Prompt Library">Promptkönyvtár</h2>
-  <p class="intro" data-hu="A jó kérdés az egyik legfontosabb eszköz az AI használatában." data-en="A good question is one of the most important tools when using AI.">A jó kérdés az egyik legfontosabb eszköz az AI használatában.</p>
-  <div class="promptbox">
-    <div class="big-number">PROMPT 001</div>
-    <h3 data-hu="Tanulási asszisztens" data-en="Learning Assistant">Tanulási asszisztens</h3>
-    <p id="promptText" data-hu="Magyarázd el nekem egyszerűen a mesterséges intelligencia működését. Használj hétköznapi példákat, és a végén adj három ellenőrző kérdést."
-    data-en="Explain how artificial intelligence works in simple terms. Use everyday examples and finish with three review questions.">Magyarázd el nekem egyszerűen a mesterséges intelligencia működését. Használj hétköznapi példákat, és a végén adj három ellenőrző kérdést.</p>
-    <button class="primary" id="copyPrompt" data-hu="Másolás" data-en="Copy">Másolás</button>
-  </div>
-  <div class="promptbox">
-    <div class="big-number">PROMPT 002</div>
-    <h3 data-hu="Kreatív ötletgenerátor" data-en="Creative Idea Generator">Kreatív ötletgenerátor</h3>
-    <p data-hu="Adj öt kreatív ötletet egy új projekthez. Mindegyiket magyarázd el röviden."
-    data-en="Give me five creative ideas for a new project. Briefly explain each one.">Adj öt kreatív ötletet egy új projekthez. Mindegyiket magyarázd el röviden.</p>
-  </div>
-</section>
-
-<section class="view" id="images">
-  <div class="eyebrow">04 / CREATIVE STUDIO</div>
-  <h2 data-hu="Képgenerálás" data-en="Image Generation">Képgenerálás</h2>
-  <p class="intro" data-hu="Ismerd meg, hogyan lehet szöveges leírásból képeket alkotni AI segítségével." data-en="Discover how to create images from text descriptions with AI.">Ismerd meg, hogyan lehet szöveges leírásból képeket alkotni AI segítségével.</p>
-  <div class="grid">
-    <div class="card"><div class="emoji">🌌</div><h3 data-hu="Digitális művészet" data-en="Digital Art">Digitális művészet</h3><p data-hu="Képzeletbeli világok és kreatív látványtervek." data-en="Imaginary worlds and creative visual concepts.">Képzeletbeli világok és kreatív látványtervek.</p></div>
-    <div class="card"><div class="emoji">🏙️</div><h3 data-hu="Látványtervezés" data-en="Visual Design">Látványtervezés</h3><p data-hu="Koncepciók és vizuális ötletek kidolgozása." data-en="Develop concepts and visual ideas.">Koncepciók és vizuális ötletek kidolgozása.</p></div>
-  </div>
-</section>
-
-<section class="view" id="safety">
-  <div class="eyebrow">05 / RESPONSIBILITY</div>
-  <h2 data-hu="Biztonságos AI-használat" data-en="Responsible AI Use">Biztonságos AI-használat</h2>
-  <p class="intro" data-hu="Az AI hasznos eszköz, de fontos, hogy tudatosan és felelősen használjuk." data-en="AI is a useful tool, but it is important to use it thoughtfully and responsibly.">Az AI hasznos eszköz, de fontos, hogy tudatosan és felelősen használjuk.</p>
-  <div class="grid">
-    <div class="card"><div class="emoji">🔐</div><h3 data-hu="Adatvédelem" data-en="Privacy">Adatvédelem</h3><p data-hu="Ne ossz meg jelszavakat, személyes vagy bizalmas adatokat." data-en="Never share passwords or private and confidential information.">Ne ossz meg jelszavakat, személyes vagy bizalmas adatokat.</p></div>
-    <div class="card"><div class="emoji">✓</div><h3 data-hu="Ellenőrizd az információt" data-en="Verify Information">Ellenőrizd az információt</h3><p data-hu="Az AI tévedhet, ezért fontos a megbízható források ellenőrzése." data-en="AI can make mistakes, so check reliable sources.">Az AI tévedhet, ezért fontos a megbízható források ellenőrzése.</p></div>
-    <div class="card"><div class="emoji">⚖️</div><h3 data-hu="Tudatos használat" data-en="Thoughtful Use">Tudatos használat</h3><p data-hu="Használd az AI-t segítségként, és gondolkodj önállóan is." data-en="Use AI as an assistant and keep thinking independently.">Használd az AI-t segítségként, és gondolkodj önállóan is.</p></div>
-  </div>
-</section>
-
-<section class="view" id="contact">
-  <div class="eyebrow">06 / CONTACT</div>
-  <h2 data-hu="Kapcsolat" data-en="Contact">Kapcsolat</h2>
-  <p class="intro" data-hu="Kérdésed vagy ötleted van? Itt egy kapcsolatfelvételi minta." data-en="Have a question or an idea? Here is a contact form concept.">Kérdésed vagy ötleted van? Itt egy kapcsolatfelvételi minta.</p>
-  <div class="promptbox">
-    <form id="contactForm">
-      <label data-hu="Neved" data-en="Your name">Neved</label>
-      <input required maxlength="80" placeholder="Name">
-      <label>Email</label>
-      <input required type="email" placeholder="email@example.com">
-      <label data-hu="Üzenet" data-en="Message">Üzenet</label>
-      <textarea required maxlength="1000"></textarea>
-      <button class="primary" type="submit" data-hu="Üzenet előkészítése" data-en="Prepare message">Üzenet előkészítése</button>
-      <p id="formMessage" style="margin-top:12px;color:#aaa;font-size:12px" data-hu="Bemutató űrlap: az üzenetet nem küldi el és nem tárolja." data-en="Demo form: your message is not sent or stored.">Bemutató űrlap: az üzenetet nem küldi el és nem tárolja.</p>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div>IRÁNYTŰ AI · LEARN THE FUTURE</div>
-  <p style="margin-top:8px">© 2026 IRÁNYTŰ AI</p>
-</footer>
-</main>
+<section id="home" class="page active">
+<p>ÜDVÖZLÜNK A JÖVŐBEN</p>
+<h1>Ismerd meg az <span>AI világát.</span></h1>
+<p>Tanulj, fejlődj és használd okosan a mesterséges intelligenciát az Iránytű AI segítségével.</p>
+<div class="panel">
+<h2>✦ Találkozz az AI Mentorral!</h2>
+<p>Kérdezz a promptírásról, AI-eszközökről és a mesterséges intelligencia használatáról.</p>
+<button onclick="page('mentor',document.querySelectorAll('nav button')[1])">Beszélgetés indítása →</button>
 </div>
+</section>
+
+<section id="mentor" class="page">
+<p>IRÁNYTŰ AI / ASSZISZTENS</p>
+<h1>AI <span>Mentor.</span></h1>
+<p>A segítőd a mesterséges intelligencia világában.</p>
+<div class="panel">
+<div class="chat" id="chat">
+<div class="msg bot">Szia! 👋 Én vagyok az Iránytű AI Mentor. Kérdezz bátran a promptírásról, AI-eszközökről vagy az AI használatáról!</div>
+</div>
+<div class="inputrow">
+<input id="question" placeholder="Írd ide a kérdésed..." onkeydown="if(event.key==='Enter')send()">
+<button class="send" onclick="send()">Küldés</button>
+</div>
+<p class="small">Bemutató mód: a válaszok előre beállított mintaválaszok, nem valódi AI-válaszok.</p>
+</div>
+</section>
+
+<section id="academy" class="page">
+<h1>AI <span>Akadémia.</span></h1>
+<div class="panel"><h2>Mi az a prompt?</h2><p>A prompt az az utasítás vagy kérdés, amelyet az AI-nak adsz.</p></div>
+<div class="panel"><h2>Hogyan kérdezz jól?</h2><p>Legyél pontos, adj háttérinformációt, és mondd el, milyen formában szeretnéd a választ.</p></div>
+<div class="panel"><h2>Mi az a képgenerálás?</h2><p>Olyan technológia, amellyel szöveges leírásból képek készíthetők.</p></div>
+</section>
+
+<section id="prompts" class="page">
+<h1>Prompt <span>könyvtár.</span></h1>
+<div class="panel">
+<h2>Tanulási prompt</h2>
+<p>Magyarázd el nekem a [téma] fogalmát egyszerűen, példákkal és lépésről lépésre.</p>
+<button onclick="copyPrompt('Magyarázd el nekem a [téma] fogalmát egyszerűen, példákkal és lépésről lépésre.')">Prompt másolása</button>
+</div>
+<div class="panel">
+<h2>Kreatív prompt</h2>
+<p>Adj öt kreatív ötletet a [téma] témában, mindegyikhez rövid magyarázattal.</p>
+<button onclick="copyPrompt('Adj öt kreatív ötletet a [téma] témában, mindegyikhez rövid magyarázattal.')">Prompt másolása</button>
+</div>
+</section>
+
+<section id="safety" class="page">
+<h1>Biztonságos <span>AI.</span></h1>
+<div class="panel"><h2>Védd az adataidat!</h2><p>Ne ossz meg jelszavakat, lakcímet vagy más érzékeny személyes adatot egy AI-chatben.</p></div>
+<div class="panel"><h2>Ellenőrizd a válaszokat!</h2><p>Az AI is tévedhet. Fontos információknál mindig ellenőrizd a megbízható forrásokat.</p></div>
+<div class="panel"><h2>Használd felelősen!</h2><p>Az AI segíthet tanulni és alkotni, de a saját gondolkodásodat ne helyettesítse.</p></div>
+</section>
+</main>
 
 <script>
-let lang = "hu";
-
-function showPage(page) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  const target = document.getElementById(page);
-  if(target) target.classList.add("active");
-
-  document.querySelectorAll(".navbtn").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === page);
-  });
-  window.scrollTo({top:0,behavior:"smooth"});
+function page(id,btn){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
 }
-
-document.querySelectorAll(".navbtn").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-document.querySelectorAll("[data-go]").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.go));
-});
-
-document.getElementById("langBtn").addEventListener("click", () => {
-  lang = lang === "hu" ? "en" : "hu";
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-hu]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + lang);
-  });
-  document.getElementById("langBtn").textContent = lang === "hu" ? "HU / EN" : "EN / HU";
-});
-
-document.getElementById("copyPrompt").addEventListener("click", async () => {
-  const text = document.getElementById("promptText").textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    document.getElementById("copyPrompt").textContent =
-      lang === "hu" ? "Sikeresen másolva ✓" : "Copied ✓";
-  } catch(e) {
-    document.getElementById("promptText").focus();
-  }
-});
-
-document.getElementById("contactForm").addEventListener("submit", event => {
-  event.preventDefault();
-  document.getElementById("formMessage").textContent =
-    lang === "hu" ? "Ez egy bemutató űrlap, az üzenet nem lett elküldve." :
-    "This is a demo form. The message has not been sent.";
-});
+function send(){
+let input=document.getElementById('question');
+let q=input.value.trim();
+if(!q)return;
+add(q,'user');
+input.value='';
+let s=q.toLowerCase();
+let answer='Próbáld pontosabban megfogalmazni a célodat! Egy jó promptban írd le, mit szeretnél, adj háttérinformációt, és kérd meg az AI-t, hogy milyen formában válaszoljon.';
+if(s.includes('prompt'))answer='A jó prompt legyen pontos és egyértelmű. Írd le a feladatot, adj meg némi hátteret, és határozd meg a kívánt válasz formáját. Például: „Magyarázd el egyszerűen, három példával!”';
+else if(s.includes('kép')||s.includes('kep'))answer='Képgeneráláshoz írd le a témát, a környezetet, a hangulatot és a kép stílusát. Minél pontosabb a leírás, annál jobb lehet az eredmény.';
+else if(s.includes('chatgpt'))answer='A ChatGPT-t használhatod ötletelésre, tanulásra, szövegek megértésére és promptok fejlesztésére. Mindig ellenőrizd a fontos válaszokat!';
+else if(s.includes('eszköz')||s.includes('eszkoz'))answer='Az eszköz kiválasztásánál először gondold át, mire van szükséged: szövegírásra, képgenerálásra, kutatásra vagy tanulásra.';
+setTimeout(()=>add(answer,'bot'),350);
+}
+function add(t,type){
+let d=document.createElement('div');
+d.className='msg '+type;
+d.textContent=t;
+let c=document.getElementById('chat');
+c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function copyPrompt(t){
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(t).then(()=>alert('Prompt másolva!')).catch(()=>alert(t));
+}else alert(t);
+}
 </script>
 </body>
 </html>
